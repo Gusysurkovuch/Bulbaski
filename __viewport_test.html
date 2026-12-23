@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Viewport test</title></head>
+<body style="margin:0;background:#eee">
+<div id="out">PENDING</div>
+<iframe id="f" src="./index.html" style="border:0;display:block"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const w = +q.get('w') || 390, h = +q.get('h') || 844, play = q.get('play') === '1';
+const f = document.getElementById('f');
+f.style.width = w + 'px'; f.style.height = h + 'px';
+function rect(el) { if (!el) return null; const r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }
+const errs = [];
+window.addEventListener('error', function (e) { errs.push(String(e.message)); });
+f.addEventListener('load', function () {
+  setTimeout(function () {
+    const d = f.contentDocument, win = f.contentWindow;
+    win.addEventListener('error', function (e) { errs.push('iframe:' + e.message); });
+    let clicked = false;
+    if (play) {
+      const btn = d.getElementById('btnPlay');
+      if (btn) { btn.click(); clicked = true; }
+    }
+    setTimeout(function () {
+      const data = {
+        viewport: [win.innerWidth, win.innerHeight],
+        play: play,
+        clicked: clicked,
+        errors: errs,
+        menuHidden: d.getElementById('menuScreen').hidden,
+        gameHidden: d.getElementById('gameScreen').hidden,
+        bodyScroll: [d.documentElement.scrollWidth, d.documentElement.scrollHeight],
+        menuHeader: rect(d.querySelector('.menu-header')),
+        menuBody: rect(d.querySelector('.menu-body')),
+        playBtn: rect(d.getElementById('btnPlay')),
+        menuDaily: rect(d.getElementById('btnMenuDaily')),
+        menuShop: rect(d.getElementById('btnMenuShop')),
+        menuFooter: rect(d.getElementById('menuFooter')),
+        playArea: rect(d.getElementById('playArea')),
+        board: rect(d.getElementById('board')),
+        dock: rect(d.querySelector('.dock')),
+        header: rect(d.querySelector('.app-header')),
+        tubeW: d.getElementById('board').style.getPropertyValue('--tube-w'),
+        tubeH: d.getElementById('board').style.getPropertyValue('--tube-h'),
+        boardOverflowsArea: (function () {
+          const a = d.getElementById('playArea').getBoundingClientRect();
+          const b = d.getElementById('board').getBoundingClientRect();
+          return b.left < a.left - 2 || b.right > a.right + 2 || b.top < a.top - 2 || b.bottom > a.bottom + 2;
+        })()
+      };
+      document.getElementById('out').textContent = 'RESULT:' + JSON.stringify(data);
+    }, 600);
+  }, 800);
+});
+</script>
+</body></html>

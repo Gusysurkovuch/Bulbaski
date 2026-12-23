@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#dff0ff">
+  <meta name="description" content="Water Sort Puzzle — головоломка про сортировку цветной жидкости по колбам. Работает офлайн, устанавливается на главный экран.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Water Sort">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+  <title>Water Sort Puzzle</title>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Главное меню -->
+    <section class="screen menu-screen" id="menuScreen">
+      <header class="menu-header">
+        <div class="brand">
+          <span class="brand-icon" id="menuBrandIcon"></span>
+          <div class="brand-text"><strong>Water Sort</strong><small>Головоломка</small></div>
+        </div>
+        <div class="header-actions">
+          <button class="coin-pill coin-pill-lg" id="menuCoins" type="button" aria-label="Магазин бонусов">
+            <span class="icon" data-icon="coin"></span>
+            <span id="menuCoinCount">60</span>
+            <span class="coin-plus">+</span>
+          </button>
+          <button class="icon-btn" id="btnMenuSettings" type="button" aria-label="Настройки">
+            <span class="icon" data-icon="settings"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="menu-body">
+        <div class="menu-hero" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="hero-tubes">
+            <div class="hero-tube" style="--tilt:-9deg;--delay:0s">
+              <div class="hero-rim"></div>
+              <div class="hero-glass"><div class="hero-liquid"><span class="hero-layer" style="--c:#FF4757;--c2:#D62839;height:25%"></span><span class="hero-layer" style="--c:#FFC824;--c2:#E3A100;height:25%"></span></div></div>
+            </div>
+            <div class="hero-tube hero-tube-main" style="--tilt:0deg;--delay:.35s">
+              <div class="hero-rim"></div>
+              <div class="hero-glass"><div class="hero-liquid"><span class="hero-layer" style="--c:#25C1F5;--c2:#0E92C9;height:25%"></span><span class="hero-layer" style="--c:#37D66B;--c2:#17A648;height:25%"></span><span class="hero-layer" style="--c:#A366FF;--c2:#7A3DD6;height:25%"></span></div></div>
+            </div>
+            <div class="hero-tube" style="--tilt:9deg;--delay:.7s">
+              <div class="hero-rim"></div>
+              <div class="hero-glass"><div class="hero-liquid"><span class="hero-layer" style="--c:#18CFB4;--c2:#0A9E88;height:25%"></span><span class="hero-layer" style="--c:#FF8736;--c2:#DF6012;height:25%"></span></div></div>
+            </div>
+          </div>
+          <div class="hero-drop"><span class="icon" data-icon="drop"></span></div>
+        </div>
+
+        <div class="menu-title-block">
+          <h1>Water Sort</h1>
+          <p>Разлейте цвета по колбам</p>
+        </div>
+
+        <div class="menu-progress-card" id="menuProgressCard">
+          <div class="progress-info">
+            <span class="progress-eyebrow" id="menuProgressEyebrow">Последний уровень</span>
+            <strong id="menuLevelTitle">Уровень 1</strong>
+            <span class="progress-meta" id="menuProgressMeta">Пройдено уровней: 0</span>
+          </div>
+          <span class="chip difficulty-chip easy" id="menuDifficulty">Лёгкий</span>
+        </div>
+
+        <div class="menu-actions">
+          <button class="btn btn-primary btn-play" id="btnPlay" type="button">
+            <span class="icon" data-icon="play"></span>
+            <span id="btnPlayLabel">Играть</span>
+          </button>
+          <div class="menu-actions-row">
+            <button class="menu-card-btn" id="btnMenuDaily" type="button">
+              <span class="menu-btn-icon"><span class="icon" data-icon="quest"></span><span class="badge" id="menuDailyBadge" hidden>1</span></span>
+              <span class="menu-btn-text"><strong>Задания</strong><small>Награды каждый день</small></span>
+            </button>
+            <button class="menu-card-btn" id="btnMenuShop" type="button">
+              <span class="menu-btn-icon shop-icon"><span class="icon" data-icon="shop"></span></span>
+              <span class="menu-btn-text"><strong>Магазин</strong><small>Бонусы за монеты</small></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="menu-footer" id="menuFooter">
+        <span class="icon" data-icon="phone"></span>
+        <span id="menuFooterText">Игра работает офлайн · устанавливается на главный экран</span>
+        <button class="menu-footer-link" id="btnMenuInstall" type="button">Как установить</button>
+      </footer>
+    </section>
+
+    <!-- Экран игры -->
+    <section class="screen game-screen" id="gameScreen" hidden>
+      <header class="app-header" id="header">
+        <div class="brand">
+          <button class="home-btn" id="btnHome" type="button" aria-label="Главное меню">
+            <span class="icon" data-icon="home"></span>
+          </button>
+          <div class="brand-text">
+            <strong>Water Sort</strong>
+            <small id="levelSubtitle">Уровень 1</small>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="coin-pill" id="btnShopHeader" type="button" aria-label="Магазин бонусов">
+            <span class="icon" data-icon="coin"></span>
+            <span id="coinCount">60</span>
+            <span class="coin-plus">+</span>
+          </button>
+          <button class="icon-btn" id="btnDaily" type="button" aria-label="Ежедневные задания">
+            <span class="icon" data-icon="quest"></span>
+            <span class="badge" id="dailyBadge" hidden>1</span>
+          </button>
+          <button class="icon-btn" id="btnSettings" type="button" aria-label="Настройки">
+            <span class="icon" data-icon="settings"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="level-bar" id="levelBar">
+        <span class="chip difficulty-chip" id="difficultyChip">Лёгкий</span>
+        <span class="chip moves-chip" id="movesChip">Ходов: 0</span>
+        <button class="level-link" id="btnLevels" type="button">Уровни</button>
+      </div>
+
+      <div class="install-hint" id="installHint" hidden>
+        <span class="icon" data-icon="share"></span>
+        <span>Установите игру: нажмите <b>«Поделиться»</b> → <b>«На экран Домой»</b></span>
+        <button class="install-close" id="installHintClose" type="button" aria-label="Скрыть подсказку">✕</button>
+      </div>
+
+      <main class="play-area" id="playArea">
+        <div class="board" id="board" role="group" aria-label="Колбы с жидкостью"></div>
+        <div class="key-hint" id="keyHint" hidden></div>
+      </main>
+
+      <footer class="dock" id="dock">
+        <button class="bonus-btn" id="btnUndo" type="button">
+          <span class="bonus-icon"><span class="icon" data-icon="undo"></span><span class="bonus-count" id="countUndo">3</span></span>
+          <span class="bonus-label">Отмена</span>
+        </button>
+        <button class="bonus-btn" id="btnShuffle" type="button">
+          <span class="bonus-icon"><span class="icon" data-icon="shuffle"></span><span class="bonus-count" id="countShuffle">2</span></span>
+          <span class="bonus-label">Перемешать</span>
+        </button>
+        <button class="bonus-btn" id="btnExtra" type="button">
+          <span class="bonus-icon"><span class="icon" data-icon="plus"></span><span class="bonus-count" id="countExtra">2</span></span>
+          <span class="bonus-label">+ Колба</span>
+        </button>
+        <button class="bonus-btn bonus-btn-alt" id="btnRestart" type="button">
+          <span class="bonus-icon"><span class="icon" data-icon="restart"></span></span>
+          <span class="bonus-label">Заново</span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="coin-fx-host" id="coinFxHost" aria-hidden="true"></div>
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script defer src="./js/palette.js"></script>
+  <script defer src="./js/rng.js"></script>
+  <script defer src="./js/solver.js"></script>
+  <script defer src="./js/generator.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/daily.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/icons.js"></script>
+  <script defer src="./js/game.js"></script>
+  <script defer src="./js/ui.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
