@@ -1,25 +1,25 @@
 /* Service Worker: полная работа игры без интернета */
-const CACHE_NAME = 'water-sort-puzzle-v3';
+const CACHE_NAME = 'water-sort-puzzle-v4';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css',
-  './js/palette.js',
-  './js/rng.js',
-  './js/solver.js',
-  './js/generator.js',
-  './js/storage.js',
-  './js/daily.js',
-  './js/audio.js',
-  './js/icons.js',
-  './js/game.js',
-  './js/ui.js',
-  './js/app.js',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './styles.css',
+  './palette.js',
+  './rng.js',
+  './solver.js',
+  './generator.js',
+  './storage.js',
+  './daily.js',
+  './audio.js',
+  './icons.js',
+  './game.js',
+  './ui.js',
+  './app.js',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png'
 ];
 
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
